@@ -26,9 +26,26 @@ function inspect(r){selected=r;document.querySelector('#residentPanel').classLis
 const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let downX=0,downY=0;
 canvas.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
 canvas.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)>8)return;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(residents.flatMap(r=>r.group.children),true)[0];if(hit){const r=residents.find(r=>r.group===hit.object.parent);if(r)inspect(r)}});
-const input=document.querySelector('#commandInput'),output=document.querySelector('#consoleOutput');
-function execute(raw){const p=raw.trim().split(/\s+/),cmd=(p.shift()||'').toLowerCase();if(cmd==='spawn'){const k=(p[0]||'crate').toLowerCase();if(!['crate','tree','bench'].includes(k)){output.textContent='Try crate, tree, or bench.';return}output.textContent='Created '+spawn(k)+'. Residents have noticed it.'}else if(cmd==='say'||cmd==='remember'){const who=p.shift(),message=p.join(' '),r=residents.find(x=>x.name.toLowerCase()===String(who).toLowerCase());if(!r||!message){output.textContent='Usage: '+cmd+' Mira your message here';return}if(cmd==='say'){r.thought=message;r.activity='Thinking about a message';r.memories.push('Someone told me: '+message)}else r.memories.push(message);output.textContent=r.name+(cmd==='say'?' heard you: ':' will remember: ')+message}else if(cmd==='help')output.textContent='spawn crate | spawn tree | spawn bench | say Mira Hello! | remember Mira A memory';else output.textContent='Unknown command. Type help.'}
-document.querySelector('#runCommand').onclick=()=>{execute(input.value);input.value='';input.focus()};input.addEventListener('keydown',e=>{if(e.key==='Enter'){execute(input.value);input.value=''}});const panel=document.querySelector('#consolePanel');document.querySelector('#consoleToggle').onclick=()=>{panel.classList.add('open');input.focus()};document.querySelector('#closeConsole').onclick=()=>panel.classList.remove('open');document.querySelector('#closeResident').onclick=()=>document.querySelector('#residentPanel').classList.remove('visible');
+import { ScriptRuntime } from '../engine/script-runtime.js';
+
+const input=document.querySelector('#scriptEditor'),output=document.querySelector('#consoleOutput');
+const runtime=new ScriptRuntime({
+  onCreate: spec=>{
+    const position=spec.position||[0,0,0],size=spec.size||[1,1,1];
+    const object=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshStandardMaterial({color:spec.color||'#c58d54',roughness:.72}));
+    object.position.set(position[0],size[1]/2+position[1],position[2]);object.castShadow=true;object.receiveShadow=true;world.add(object);
+    props.push({x:position[0],z:position[2],label:spec.name||'custom object',object});
+    residents.forEach(r=>r.memories.push('A new '+(spec.name||'custom object')+' appeared in the world.'));
+    return spec.name||'custom object';
+  },
+  onLog: message=>{output.textContent=String(message)}
+});
+document.querySelector('#runCommand').onclick=()=>{const source=input.value.trim();if(!source){output.textContent='Write a JavaScript game script first.';return}runtime.run(source);};
+const panel=document.querySelector('#consolePanel');
+document.querySelector('#consoleToggle').onclick=()=>panel.classList.add('open');
+document.querySelector('#closeConsole').onclick=()=>panel.classList.remove('open');
+document.querySelector('#closeResident').onclick=()=>document.querySelector('#residentPanel').classList.remove('visible');
+
 // First-person player controller: ground-level movement and look.
 const player={position:new THREE.Vector3(0,0,1),yaw:0,pitch:0};
 const keys=new Set(),moveInput={forward:false,back:false,left:false,right:false};
