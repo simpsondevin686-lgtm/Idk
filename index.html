@@ -1,20 +1,18 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101923">
-<title>Living City — Prototype 0.1</title><link rel="stylesheet" href="./style.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
-</head>
-<body>
-<main id="game">
-<canvas id="world" aria-label="3D living city"></canvas>
-<header class="topbar"><div><strong>LIVING CITY</strong><span class="sub">AI WORLD // PROTOTYPE 0.1</span></div><div class="status">● SIMULATION RUNNING</div></header>
-<section class="hud">
-<div class="panel intro"><span class="eyebrow">THE WORLD IS ALIVE</span><h1>A tiny city.<br>Its own little lives.</h1><p>Tap a resident to inspect them. Open the console to change the world.</p><button id="consoleToggle">OPEN WORLD CONSOLE</button></div>
-<div class="panel resident" id="residentPanel"><div class="panel-head"><div class="eyebrow">RESIDENT PROFILE</div><button id="closeResident" aria-label="Close">×</button></div><h2 id="residentName">Select a resident</h2><p id="residentMood">Tap one of the people walking around.</p><div class="stat"><span>Current activity</span><b id="residentActivity">—</b></div><div class="stat"><span>Memories</span><b id="residentMemoryCount">0</b></div><div id="residentMemories" class="memories"></div></div>
-</section>
-<section class="console panel" id="consolePanel"><div class="panel-head"><div><span class="eyebrow">WORLD CONSOLE</span><h2>Make something happen.</h2></div><button id="closeConsole" aria-label="Close">×</button></div><p class="help">Try <code>spawn crate</code>, <code>spawn tree</code>, <code>spawn bench</code>, or <code>say Mira Hello!</code></p><div class="command-row"><span>›</span><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="Enter a world command…"><button id="runCommand">EXECUTE</button></div><div id="consoleOutput" class="output" aria-live="polite">SYSTEM READY.</div></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101923"><title>Living City — Prototype 0.2</title><link rel="stylesheet" href="./style.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script></head>
+<body><main id="game"><canvas id="world" aria-label="First-person 3D living city"></canvas>
+<header class="topbar"><div><strong>LIVING CITY</strong><span class="sub">FIRST-PERSON WORLD // PROTOTYPE 0.2</span></div><div class="status">● SIMULATION RUNNING</div></header>
+<section class="hud"><div class="panel intro"><span class="eyebrow">WELCOME TO YOUR CITY</span><h1>Walk into their world.</h1><p>You are on the ground with the residents. Explore the neighbourhood and build new things with scripts.</p><button id="consoleToggle">OPEN SCRIPT WORKSHOP</button></div>
+<div class="panel resident" id="residentPanel"><div class="panel-head"><div class="eyebrow">RESIDENT PROFILE</div><button id="closeResident" aria-label="Close">×</button></div><h2 id="residentName">Resident</h2><p id="residentMood">A neighbour is nearby.</p><div class="stat"><span>Activity</span><b id="residentActivity">—</b></div><div class="stat"><span>Memories</span><b id="residentMemoryCount">0</b></div><div id="residentMemories" class="memories"></div></div></section>
+<section class="console panel" id="consolePanel"><div class="panel-head"><div><span class="eyebrow">GAME SCRIPT WORKSHOP</span><h2>Write new game behaviour.</h2></div><button id="closeConsole" aria-label="Close">×</button></div><p class="help">Scripts are JavaScript, not a fixed list of spawn commands. Example: create a custom object with its own name, dimensions, colour and position.</p>
+<textarea id="scriptEditor" spellcheck="false" autocapitalize="off">game.createBox({
+  name: "My custom invention",
+  position: [2, 0, -2],
+  size: [1.4, 1.8, 1.2],
+  color: "#8d75d6"
+});
+game.log("My object has entered the city!");</textarea>
+<div class="command-row"><span>›</span><button id="runCommand">RUN SCRIPT</button></div><div id="consoleOutput" class="output" aria-live="polite">SCRIPT ENGINE READY.</div>
+<p class="help note">Natural-language AI script generation and autonomous AI residents are the next integration stage; this prototype currently runs scripts you provide.</p></section>
 <div class="mobile-controls" aria-label="Movement controls"><div class="move-pad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div><div id="touch-look" class="look-pad">DRAG TO LOOK</div></div>
-<footer class="bottom"><span>WASD / ARROWS TO WALK · DRAG TO LOOK · TAP A RESIDENT</span><span id="clock">DAY 01 · 08:00</span></footer>
-</main><script type="module" src="./src/main.js"></script>
-</body></html>
+<footer class="bottom"><span>WASD / ARROWS TO WALK · DRAG TO LOOK · TAP A RESIDENT</span><span id="clock">DAY 01 · 08:00</span></footer></main><script type="module" src="./src/main.js"></script></body></html>
