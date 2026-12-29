@@ -10,3 +10,14 @@
 .look-pad{width:110px;height:90px;border:1px dashed #d9f1e866;border-radius:12px;background:#10232d55;color:#e4f4edaa;display:grid;place-items:center;font-size:9px;letter-spacing:.12em}
 @media(min-width:700px){.mobile-controls{display:none}}
 @media(max-width:600px){.mobile-controls{bottom:48px}.move-pad button{width:43px;height:39px}.look-pad{width:95px;height:76px}}
+
+/* First-person movement and script workshop */
+.mobile-controls{position:absolute;z-index:2;inset:auto 14px 58px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+.move-pad,.look-pad{pointer-events:auto;touch-action:none}
+.move-pad button{width:48px;height:43px;padding:0;margin:2px;background:#10232ddd;color:#e5f5ef;border:1px solid #c1e8dc66;font-size:17px}
+.move-pad>button{display:block;margin:0 auto 2px}.move-pad>div{display:flex}
+.look-pad{width:110px;height:90px;border:1px dashed #d9f1e888;border-radius:12px;background:#10232d66;color:#e4f4eddd;display:grid;place-items:center;font-size:10px;letter-spacing:.1em}
+#scriptEditor{display:block;width:100%;min-height:190px;resize:vertical;border:1px solid #ffffff25;border-radius:8px;background:#071016;color:#d9f4e9;padding:12px;font:12px/1.55 ui-monospace,monospace;outline:none}
+.command-row{justify-content:flex-end;margin-top:9px}.command-row>span{display:none}.note{font-size:10px;color:#91a7ae}
+@media(min-width:700px){.mobile-controls{display:none}}
+@media(max-width:600px){.mobile-controls{bottom:48px}.move-pad button{width:43px;height:39px}.look-pad{width:95px;height:76px}.console{max-height:78vh;overflow:auto}.intro{width:min(230px,calc(100vw - 24px))}}
