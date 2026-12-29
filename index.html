@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>Living City — Prototype 0.1</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <header class="topbar"><strong>LIVING CITY</strong><span id="clock">DAY 1 · 08:00</span><button id="console-toggle">CONSOLE</button></header>
+  <section id="intro" class="panel"><h1>A city that lives without you.</h1><p>Residents wander, meet, talk, remember events and investigate things you create.</p><button id="start">ENTER CITY</button></section>
+  <section id="hud" class="hud hidden"><div id="status">Exploring the city</div><div id="nearby">No one nearby</div></section>
+  <section id="touch-controls" class="touch-controls hidden">
+    <div class="dpad"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+    <button id="interact">TALK</button>
+  </section>
+  <section id="console" class="console hidden">
+    <div class="console-head"><strong>WORLD SCRIPT CONSOLE</strong><button id="console-close">✕</button></div>
+    <div id="console-log" class="console-log"><p>Welcome. Type <b>help</b> to see commands.</p></div>
+    <form id="command-form"><input id="command" autocomplete="off" placeholder="e.g. spawn crate 4 2"><button>EXECUTE</button></form>
+  </section>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
